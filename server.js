@@ -1,3 +1,4 @@
+import {prepareDocument} from "./assets/js/document-core.mjs";
 /**
  * FinePrint — minimal real backend.
  *
@@ -154,18 +155,12 @@ app.post("/api/analyze", upload.single("file"), async (req, res) => {
             }
         }
 
-        text = text.trim();
-        if (text.length < 200) {
-            return res.status(400).json({
-                error: "Provide a real-estate contract — at least a few paragraphs of text.",
-            });
+        const prepared = prepareDocument(text, {min:200, max:80000, clip:true});
+        if (prepared.error) {
+            return res.status(400).json({error:"Please provide at least 200 characters of readable contract text."});
         }
-
-        // Truncate to keep token cost predictable
-        const MAX_CHARS = 80_000;
-        const truncated = text.length > MAX_CHARS;
-        if (truncated) text = text.slice(0, MAX_CHARS);
-
+        text = prepared.text;
+        const {truncated} = prepared;
         const result = await analyzeWithClaude({ text, party, notes, contractType });
         result.truncated = truncated;
         result.model = MODEL;
