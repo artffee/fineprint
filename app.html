@@ -71,7 +71,7 @@
                     <h2 data-i18n="app.section1">One · Your Contract</h2>
 
                     <label class="drop" data-drop tabindex="0">
-                        <input type="file" name="file" accept=".pdf,.txt,.doc,.docx,image/*" />
+                        <input type="file" name="file" accept=".pdf,.txt,application/pdf,text/plain" />
                         <div class="drop__icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -81,7 +81,7 @@
                             </svg>
                         </div>
                         <div class="drop__label" data-i18n="app.drop_label">Drop a PDF — or click</div>
-                        <p class="drop__hint" data-i18n="app.drop_hint">PDF, DOCX, TXT, or image · up to 25 MB</p>
+                        <p class="drop__hint" >PDF · TXT · 4 MB</p>
                     </label>
 
                     <div class="divider-label" data-i18n="app.divider">or paste below</div>
@@ -89,6 +89,7 @@
                     <div class="field">
                         <label for="text" data-i18n="app.text_label">Contract text</label>
                         <textarea id="text" name="text" placeholder="Paste the full contract text. Even partial sections work — FinePrint will read what you give it." data-i18n-attr="placeholder:app.text_ph"></textarea>
+                        <div id="preview-text" style="color:#c3e6db;font:15px/1.5 Arial,sans-serif;overflow-wrap:anywhere;margin-top:8px"></div>
                     </div>
 
                     <h2 style="margin-top: 44px;" data-i18n="app.section2">Two · What kind of contract</h2>
@@ -173,5 +174,31 @@
     <script src="/assets/js/i18n.js"></script>
     <script src="/assets/js/main.js"></script>
     <script defer src="/_vercel/insights/script.js"></script>
+<script type="module">
+import {inspectDocument} from '/assets/js/document-core.mjs';
+const input = document.getElementById('text');
+const preview = document.getElementById('preview-text');
+function refresh() {
+  const {words,matches} = inspectDocument(input.value);
+  const es = document.documentElement.lang === 'es';
+  preview.replaceChildren();
+  if (!words) return;
+  preview.append(words + (es ? ' palabras · Vista previa local del texto pegado' : ' words · Local preview of pasted text'));
+  if (!matches.length) return;
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.style.cursor = 'pointer';
+  summary.textContent = (es ? 'Ver coincidencias de palabras clave' : 'Show keyword matches') + ' (' + matches.length + ')';
+  details.append(summary);
+  for (const {excerpt} of matches) {
+    const row = document.createElement('p');
+    row.textContent = excerpt;
+    details.append(row);
+  }
+  preview.append(details);
+}
+input.addEventListener('input',refresh);
+refresh();
+</script>
 </body>
 </html>
