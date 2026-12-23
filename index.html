@@ -74,6 +74,7 @@
     }
     </script>
 <meta name="googlebot" content="index, follow, max-image-preview:large">
+    <link rel="stylesheet" href="/assets/css/folio.css" />
 </head>
 <body>
 
@@ -106,71 +107,46 @@
     <main id="main">
 
         <!-- ============ HERO ============ -->
-        <header class="hero">
-            <div class="wrap">
-                <div class="hero__grid">
-                    <div>
-                        <span class="hero__oss reveal" data-i18n="hero.badge">FREE · OPEN SOURCE · MIT</span>
-                        <h1 class="reveal reveal--delay-1" data-i18n="hero.title">Know what<br/>you're signing <span class="accent">before</span><br/>you sign.</h1>
-                        <p class="hero__sub reveal reveal--delay-2" data-i18n="hero.sub">Drop a real-estate, rental, or vehicle contract into FinePrint. In ninety seconds you get a plain-English risk read, the three things worth negotiating, and a verdict you can take to your attorney.</p>
-                        <div class="hero__cta reveal reveal--delay-3">
-                            <a class="btn btn--primary btn--large" href="app.html" data-i18n="hero.cta_primary">Analyze a Contract</a>
-                            <a class="btn btn--outline btn--large" href="how-it-works.html" data-i18n="hero.cta_secondary">See how it reads</a>
-                        </div>
-                        <div class="hero__meta reveal reveal--delay-4">
-                            <span data-i18n="hero.meta_account">No account</span>
-                            <span data-i18n="hero.meta_free">Free, always</span>
-                            <span data-i18n="hero.meta_speed">Ninety-second read</span>
-                        </div>
-                    </div>
-
-                    <div class="reveal reveal--delay-2">
-                        <div class="terminal" data-terminal>
-                            <div class="terminal__bar">
-                                <span class="terminal__dot" style="background: #71717A;"></span>
-                                <span class="terminal__dot" style="background: #A1A1AA;"></span>
-                                <span class="terminal__dot" style="background: #C9A84C;"></span>
-                                <span class="terminal__title">fineprint · live read</span>
-                            </div>
-                            <div class="terminal__body"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <!-- ============ PROMISE STRIP ============ -->
-        <section class="promise">
-            <div class="wrap">
-                <div class="promise__grid">
-                    <div class="promise__item reveal">
-                        <div class="promise__num">3</div>
-                        <div class="promise__label" data-i18n="promise.types">Contract types</div>
-                    </div>
-                    <div class="promise__item reveal reveal--delay-1">
-                        <div class="promise__num">90<small style="font-family:var(--mono);font-size:18px;font-style:normal;font-weight:400;color:var(--stone);">s</small></div>
-                        <div class="promise__label" data-i18n="promise.time">Avg. analysis time</div>
-                    </div>
-                    <div class="promise__item reveal reveal--delay-2">
-                        <div class="promise__num">$0</div>
-                        <div class="promise__label" data-i18n="promise.cost">What it costs</div>
-                    </div>
-                    <div class="promise__item reveal reveal--delay-3">
-                        <div class="promise__num">MIT</div>
-                        <div class="promise__label" data-i18n="promise.license">License · open source</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============ THREE CONTRACT TYPES ============ -->
-        <section class="section">
+        <header class="folio">
+<div class="wrap">
+<div>
+<small><span class="en">Free AI contract reader</span><span class="es">Lector de contratos con IA</span></small>
+<h1><span class="en">Know what<br>you’re <i>signing.</i></span><span class="es">Entiende lo<br>que <i>firmas.</i></span></h1>
+<p><span class="en">Find hidden fees, deadlines and terms worth questioning in your lease, home purchase or car contract. Get a clear explanation in English or Spanish.</span><span class="es">Detecta cargos, plazos y condiciones que conviene revisar en tu contrato de alquiler, compraventa o auto. Recibe una explicación clara en inglés o español.</span></p>
+<a class="btn" href="app.html"><span class="en">Analyze my contract</span><span class="es">Analizar mi contrato</span><span aria-hidden="true">→</span></a>
+<div class="byline"><span class="en">Free · No account required · AI can make mistakes</span><span class="es">Gratis · Sin registro · La IA puede cometer errores</span></div>
+</div>
+<div class="stack"><div class="sheet">
+<header><span class="en">Sample contract</span><span class="es">Contrato de ejemplo</span><span id="counter">01 / 03</span></header>
+<nav aria-label="Examples"><button type="button" aria-controls="sample-rent" aria-pressed="true"><span class="en">Rent</span><span class="es">Alquiler</span></button><button type="button" aria-controls="sample-real-estate" aria-pressed="false"><span class="en">Property</span><span class="es">Inmueble</span></button><button type="button" aria-controls="sample-car" aria-pressed="false"><span class="en">Car</span><span class="es">Auto</span></button></nav><div aria-live="polite"><div id="sample-rent" >
+<blockquote><span class="en">This lease renews for one year unless the tenant gives <mark>60 days’ written notice</mark>.</span><span class="es">El contrato se renueva por un año salvo que el inquilino avise <mark>por escrito con 60 días de antelación</mark>.</span></blockquote>
+<aside><b><span class="en">What to ask</span><span class="es">Qué preguntar</span></b><p><span class="en">Missing the deadline could mean another year of rent. What’s the last day I can give notice, and does email count?</span><span class="es">Si se me pasa el plazo, podría pagar otro año. ¿Cuál es la fecha límite? ¿Puedo avisar por correo electrónico?</span></p></aside>
+<a href="app.html?type=rent"><span class="en">Review my lease</span><span class="es">Revisar mi alquiler</span> →</a>
+</div><div id="sample-real-estate" hidden>
+<blockquote><span class="en">The buyer agrees to purchase the property <mark>without an inspection contingency</mark>.</span><span class="es">El comprador acepta adquirir el inmueble <mark>sin condición de inspección</mark>.</span></blockquote>
+<aside><b><span class="en">What to ask</span><span class="es">Qué preguntar</span></b><p><span class="en">If an inspection reveals a costly repair, can I still walk away and get my deposit back?</span><span class="es">Si la inspección revela una reparación costosa, ¿puedo cancelar la compra y recuperar mi depósito?</span></p></aside>
+<a href="app.html?type=real-estate"><span class="en">Review my purchase agreement</span><span class="es">Revisar mi compraventa</span> →</a>
+</div><div id="sample-car" hidden>
+<blockquote><span class="en">The lessee will pay <mark>$0.30 per mile</mark> above the annual allowance of 10,000 miles.</span><span class="es">El arrendatario pagará <mark>$0.30 por milla</mark> por encima del límite anual de 10,000 millas.</span></blockquote>
+<aside><b><span class="en">What to ask</span><span class="es">Qué preguntar</span></b><p><span class="en">An extra 2,000 miles would cost $600. Would a higher mileage allowance cost less?</span><span class="es">Unas 2,000 millas adicionales costarían $600. ¿Sería más barato ampliar el límite?</span></p></aside>
+<a href="app.html?type=car"><span class="en">Review my car contract</span><span class="es">Revisar mi contrato de auto</span> →</a>
+</div></div></div></div>
+</div></header>
+<script>
+const samples = document.querySelectorAll('.sheet button');
+samples.forEach((button, index) => button.addEventListener('click', () => {
+    samples.forEach(item => {
+        item.setAttribute('aria-pressed', String(item === button));
+        document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
+    });
+    document.getElementById('counter').textContent = '0' + (index + 1) + ' / 03';
+}));
+</script>
+<section class="section">
             <div class="wrap">
                 <div class="section-head reveal">
                     <div class="kicker"><span class="kicker__num">§ 01</span> <span data-i18n="types.kicker">What It Reads</span></div>
-                    <h2 data-i18n="types.title">Three contracts most people<br/><span class="italic-accent">sign without reading.</span></h2>
-                    <p class="lead" data-i18n="types.lead">Different paperwork, same problem: long, dense, and tilted toward whoever drafted it. FinePrint reads each one against the standards for that type of agreement.</p>
-                </div>
+                    <h2><span class="en">What are you signing?</span><span class="es">¿Qué vas a firmar?</span></h2></div>
 
                 <div class="type-grid">
                     <a href="real-estate.html" class="type-card reveal">
@@ -466,6 +442,7 @@
                     </ul>
                 </div>
             </div>
+            <a class="bg-link" href="https://pravenai.com/" lang="bg" rel="noreferrer">Българско право и счетоводство · PravenAI ↗</a>
             <div class="footer__bottom">
                 <div>© <span data-year>2026</span> FinePrint Inc. · MIT Licensed</div>
                 <div><a href="privacy.html" data-i18n="footer.f_privacy">Privacy</a> · <a href="terms.html" data-i18n="footer.f_terms">Terms</a></div>
